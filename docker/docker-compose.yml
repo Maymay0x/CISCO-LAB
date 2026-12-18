@@ -1,0 +1,92 @@
+name: lab
+
+networks:
+  dmz:
+    name: dmz_net
+    driver: macvlan
+    driver_opts:
+      parent: enp0s8
+    ipam:
+      config:
+        - subnet: 172.16.10.0/24
+          gateway: 172.16.10.1
+  lan:
+    name: lan_net
+    driver: macvlan
+    driver_opts:
+      parent: enp0s3
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+          gateway: 10.10.10.1
+          ip_range: 10.10.10.16/28
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx
+    restart: unless-stopped
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      dmz:
+        ipv4_address: 172.16.10.10
+    depends_on:
+      - dvwa
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    container_name: dvwa
+    restart: unless-stopped
+    environment:
+      DB_SERVER: 10.10.10.20
+      DB_PORT: "3306"
+      DB_DATABASE: ${DB_NAME}
+      DB_USERNAME: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    networks:
+      dmz:
+        ipv4_address: 172.16.10.11
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mariadb:
+    image: mariadb:11.4
+    container_name: mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      lan:
+        ipv4_address: 10.10.10.20
+
+  ssh:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: ssh
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Europe/Paris
+      USER_NAME: admin
+      PUBLIC_KEY_FILE: /keys/admin.pub
+      PASSWORD_ACCESS: "false"
+    volumes:
+      - ./ssh/admin.pub:/keys/admin.pub:ro
+    networks:
+      lan:
+        ipv4_address: 10.10.10.22
+
+volumes:
+  db_data:
