@@ -125,6 +125,18 @@
 	</diag>
 	<syslog>
 		<filterdescriptions>1</filterdescriptions>
+		<nentries>500</nentries>
+		<logcompressiontype>bzip2</logcompressiontype>
+		<format>rfc5424</format>
+		<rotatecount></rotatecount>
+		<remoteserver>10.10.10.100:1514</remoteserver>
+		<remoteserver2></remoteserver2>
+		<remoteserver3></remoteserver3>
+		<sourceip>lan</sourceip>
+		<ipproto>ipv4</ipproto>
+		<logall></logall>
+		<logconfigchanges>enabled</logconfigchanges>
+		<enable></enable>
 	</syslog>
 	<nat>
 		<outbound>
@@ -259,14 +271,14 @@
 			</destination>
 			<log></log>
 			<descr><![CDATA[SEC-03 DVWA vers MariaDB 3306]]></descr>
-			<updated>
-				<time>1797597237</time>
-				<username><![CDATA[admin@10.10.10.100 (Local Database)]]></username>
-			</updated>
 			<created>
 				<time>1797597237</time>
 				<username><![CDATA[admin@10.10.10.100 (Local Database)]]></username>
 			</created>
+			<updated>
+				<time>1797776373</time>
+				<username><![CDATA[admin@10.10.10.100 (Local Database)]]></username>
+			</updated>
 		</rule>
 		<rule>
 			<id></id>
@@ -304,7 +316,8 @@
 			<opt1></opt1>
 		</separator>
 	</filter>
-	<shaper></shaper>
+	<shaper>
+	</shaper>
 	<ipsec>
 		<client></client>
 	</ipsec>
@@ -438,7 +451,8 @@
 		<period>10</period>
 	</widgets>
 	<openvpn></openvpn>
-	<dnshaper></dnshaper>
+	<dnshaper>
+	</dnshaper>
 	<unbound>
 		<enable></enable>
 		<dnssec></dnssec>
@@ -456,8 +470,8 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1797769094</time>
-		<description><![CDATA[admin@10.10.10.100 (Local Database): Gateway settings changed]]></description>
+		<time>1797776373</time>
+		<description><![CDATA[admin@10.10.10.100 (Local Database): Firewall: Rules - saved/edited a firewall rule.]]></description>
 		<username><![CDATA[admin@10.10.10.100 (Local Database)]]></username>
 	</revision>
 	<gateways>
