@@ -1,4 +1,4 @@
-# CISCO-LAB — Reproducible cybersecurity infrastructure
+# CISCO-LAB - Reproducible cybersecurity infrastructure
 
 A reproducible lab that exposes a web service
 while protecting an internal network, and proves the controls with automated
