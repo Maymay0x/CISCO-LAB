@@ -62,13 +62,15 @@
 		<wan>
 			<enable></enable>
 			<if>em0</if>
-			<ipaddr>dhcp</ipaddr>
+			<descr><![CDATA[WAN]]></descr>
+			<ipaddr>10.0.2.15</ipaddr>
+			<subnet>24</subnet>
+			<gateway>WANGW</gateway>
 			<ipaddrv6>dhcp6</ipaddrv6>
-			<gateway></gateway>
-			<media></media>
-			<mediaopt></mediaopt>
 			<dhcp6-duid></dhcp6-duid>
 			<dhcp6-ia-pd-len>0</dhcp6-ia-pd-len>
+			<adv_dhcp6_prefix_selected_interface>wan</adv_dhcp6_prefix_selected_interface>
+			<spoofmac></spoofmac>
 		</wan>
 		<lan>
 			<enable></enable>
@@ -454,11 +456,24 @@
 	<vlans></vlans>
 	<qinqs></qinqs>
 	<revision>
-		<time>1797768297</time>
-		<description><![CDATA[admin@10.10.10.100 (Local Database): Suricata pkg: modified interface configuration for WAN]]></description>
+		<time>1797769094</time>
+		<description><![CDATA[admin@10.10.10.100 (Local Database): Gateway settings changed]]></description>
 		<username><![CDATA[admin@10.10.10.100 (Local Database)]]></username>
 	</revision>
-	<gateways></gateways>
+	<gateways>
+		<gateway_item>
+			<interface>wan</interface>
+			<gateway>192.36.253.1</gateway>
+			<name>WANGW</name>
+			<weight>1</weight>
+			<ipprotocol>inet</ipprotocol>
+			<descr></descr>
+			<nonlocalgateway></nonlocalgateway>
+			<gw_down_kill_states></gw_down_kill_states>
+			<monitor>8.8.8.8</monitor>
+		</gateway_item>
+		<defaultgw4>WANGW</defaultgw4>
+	</gateways>
 	<captiveportal></captiveportal>
 	<dnsmasq></dnsmasq>
 	<ntpd>
