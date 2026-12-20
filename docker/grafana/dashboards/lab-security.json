@@ -1,0 +1,25 @@
+{
+  "uid": "lab-security",
+  "title": "LAB - Sécurité (Suricata / pfSense / Nginx)",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    { "id": 1, "type": "timeseries", "title": "Alertes Suricata LAB (par minute)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [ { "refId": "A", "expr": "sum(count_over_time({job=\"syslog\"} |= \"LAB \" [1m]))", "legendFormat": "alertes" } ] },
+    { "id": 2, "type": "timeseries", "title": "Requêtes Nginx (par minute)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [ { "refId": "A", "expr": "sum(count_over_time({container=\"nginx\"} [1m]))", "legendFormat": "requêtes" } ] },
+    { "id": 3, "type": "logs", "title": "Détail des alertes Suricata",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [ { "refId": "A", "expr": "{job=\"syslog\"} |= \"LAB \"" } ] },
+    { "id": 4, "type": "logs", "title": "Firewall pfSense : blocages",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [ { "refId": "A", "expr": "{job=\"syslog\", app=\"filterlog\"} |= \"block\"" } ] }
+  ]
+}

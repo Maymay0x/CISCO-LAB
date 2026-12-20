@@ -23,6 +23,7 @@ else
   log "clé SSH déjà présente (réutilisée)"
 fi
 
+grep -q "^GRAFANA_ADMIN_PASSWORD=" .env || echo "GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 8)" >> .env
 # 2. Mode promiscuité (perdu à chaque redémarrage d'Ubuntu)
 for IF in enp0s3 enp0s8; do
   sudo ip link set "$IF" up promisc on
