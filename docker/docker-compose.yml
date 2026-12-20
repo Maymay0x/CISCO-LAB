@@ -5,7 +5,7 @@ networks:
     name: dmz_net
     driver: macvlan
     driver_opts:
-      parent: enp0s8
+      parent: ${DMZ_PARENT}
     ipam:
       config:
         - subnet: 172.16.10.0/24
@@ -14,7 +14,7 @@ networks:
     name: lan_net
     driver: macvlan
     driver_opts:
-      parent: enp0s3
+      parent: ${LAN_PARENT}
     ipam:
       config:
         - subnet: 10.10.10.0/24
